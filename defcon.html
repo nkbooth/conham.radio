@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="en-US">
   <head>
+    <meta charset="utf-8">
 <!-- Regular title and description -->
-    <title>ConHam Radio Frequencies</title>
+    <title>ConHam Radio Frequencies - DEFCON 34</title>
     <meta name="description" content="Standard amateur radio frequencies for InfoSec conventions">
 
     <!-- Dynamically rendered meta tags -->
-    <meta property="og:title" content="ConHam Radio Frequencies">
+    <meta property="og:title" content="ConHam Radio Frequencies - DEFCON 34">
     <meta property="og:description" content="Standard amateur radio frequencies for InfoSec conventions">
      <!-- Only add image meta tag if imageUrl is present -->
     <meta property="og:image" content="https://ogcdn.net/e8df93e1-8766-45d6-9de7-abf73e8bdb3b/v1/conham.radio/ConHam%20Radio%20Frequencies/Standard%20amateur%20radio%20frequencies%20for%20InfoSec%20conventions/https%3A%2F%2Fopengraph.b-cdn.net%2Fproduction%2Fimages%2Fb6676efd-27ef-426c-bfc3-7889e7d96885.png%3Ftoken%3DSHUtah0DlUB462xxxgt66NBMBRS9Q1f7c0BwtOGT_fo%26height%3D1024%26width%3D1024%26expires%3D33281294792/og.png">
@@ -14,152 +15,212 @@
     <meta property="og:image:height" content="630">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta property="twitter:title" content="ConHam Radio Frequencies">
+    <meta property="twitter:title" content="ConHam Radio Frequencies - DEFCON 34">
     <meta property="twitter:description" content="Standard amateur radio frequencies for InfoSec conventions">
      <!-- Only add image meta tag if imageUrl is present -->
     <meta property="twitter:image" content="https://ogcdn.net/e8df93e1-8766-45d6-9de7-abf73e8bdb3b/v1/conham.radio/ConHam%20Radio%20Frequencies/Standard%20amateur%20radio%20frequencies%20for%20InfoSec%20conventions/https%3A%2F%2Fopengraph.b-cdn.net%2Fproduction%2Fimages%2Fb6676efd-27ef-426c-bfc3-7889e7d96885.png%3Ftoken%3DSHUtah0DlUB462xxxgt66NBMBRS9Q1f7c0BwtOGT_fo%26height%3D1024%26width%3D1024%26expires%3D33281294792/og.png">
 
-    <title>ConHam Radio Frequencies</title>
-    <style>
-      body {
-        background-color: black;
-        background-image: radial-gradient(
-          rgba(0, 100, 0, 0.75), black 120%
-        );
-        height: 100vh;
-        margin: 0;
+    <!-- Privacy-friendly analytics by Plausible -->
+    <script async src="https://analytics.somuchlosing.com/js/pa-B5EtaDp5h2899jTjOlNcm.js"></script>
+    <script>
+      window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+      plausible.init()
+    </script>
 
-        padding: 2rem;
-        color: white;
-        font: 1.3rem Inconsolata, monospace;
-        text-shadow: 0 0 5px #C8C8C8;
-        &::after {
-          content: "";
-          position: absolute;
-          top: 0;
-          left: 0;
-          width: 100vw;
-          height: 100vh;
-          background: repeating-linear-gradient(
-            0deg,
-            rgba(black, 0.15),
-            rgba(black, 0.15) 1px,
-            transparent 1px,
-            transparent 2px
-          );
-          pointer-events: none;
-        }
-      }
-      ::selection {
-        background: #0080FF;
-        text-shadow: none;
-      }
-      pre {
-        margin: 0;
-      }
-      .blink {
-        animation: blink 2s infinite;
-      }
-      @keyframes blink {
-        0% {
-          opacity: 1;
-          color: white;
-        }
-        50% {
-          opacity: 0;
-          color: green;
-        }
-        100% {
-          opacity: 1;
-          color: white;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="style.css">
   </head>
   <body>
-    <pre>
-      <output>
-        <a href="https://conham.radio">~</a> > cat DefconRfChannels.txt
+    <div class="crt">
+      <p class="prompt"><a href="https://conham.radio">~</a> &gt; cat DefconRfChannels.txt</p>
 
-        --------------------------------------------------------------------------------------
+      <pre class="ascii-logo">
+ ____  _____ _____ ____ ___  _   _   _____ _  _
+|  _ \| ____|  ___/ ___/ _ \| \ | | |___ /| || |
+| | | |  _| | |_ | |  | | | |  \| |   |_ \| || |_
+| |_| | |___|  _|| |__| |_| | |\  |  ___) |__   _|
+|____/|_____|_|   \____\___/|_| \_| |____/   |_|
+      </pre>
 
-        ____  _____ _____ ____ ___  _   _   __________
-       |  _ \| ____|  ___/ ___/ _ \| \ | | |___ /___ /
-       | | | |  _| | |_ | |  | | | |  \| |   |_ \ |_ \
-       | |_| | |___|  _|| |__| |_| | |\  |  ___) |__) |
-       |____/|_____|_|   \____\___/|_| \_| |____/____/
+      <div class="panel">
+        <div class="panel-header">
+          <span>Primary Frequencies</span>
+          <span class="callsign">N1CCK</span>
+        </div>
+        <div class="panel-body">
+          <p style="margin:0 0 .5rem;">
+            <span class="status-dot pulse"></span>
+            <strong>Simplex 146.580 MHz</strong>
+            <span class="badge badge--green" style="margin-left:.5rem;">On Air</span>
+          </p>
+          <p style="margin:0; color:#8fbf9a;">SSTV: 447.800 MHz &nbsp;|&nbsp; APRS: 144.39 MHz</p>
+        </div>
+      </div>
 
-<br />
-         -----------------------------------------------------------------------------------------
-        | <strong>Simplex:  146.580 MHz | SSTV:  447.800 MHz | APRS:  144.39 MHz </strong>                         |
-         -----------------------------------------------------------------------------------------
-        |                             <a href="https://hamvillage.org/rf/info">Ham Radio Village Network</a>                                   |
-        | Ham                  | 445.950 | Open Hotspot | CC1   | DMR   |   -    | TG 9 / 6       |
-        |                      | 431.040 | Open Hotspot | N293  | P25   |   -    | TG 478         |
-        |     Radio            | 446.250 | FM Repeater  | 136.5 | FM    | -5 Mhz | Primary        |
-        |                      | 446.300 | FM Repeater  | 136.5 | FM    | -5 Mhz | Backup         |
-        |           Village    | K0HRV-L | EchoLink     |   -   |   -   |   -    |                |
-         -----------------------------------------------------------------------------------------
-        | <a href="https://hamvillage.org/events/dc33/project-access-a-fox-hunt-in-the-shadows">Fox</a>                  | 147.420 | Foxes        |   -   | FM    |   -    |                |
-        |                      | 147.445 | Foxes        |   -   | FM    |   -    |                |
-        |       <a href="https://hamvillage.org/events/dc33/project-access-a-fox-hunt-in-the-shadows">Hunt</a>           | 147.470 | Foxes        |   -   | FM    |   -    |                |
-        |                      | 147.495 | Foxes        |   -   | FM    |   -    |                |
-        |             <a href="https://hamvillage.org/events/dc33/project-access-a-fox-hunt-in-the-shadows">Contest</a>  | 147.545 | Foxes        |   -   | FM    |   -    |                |
-         -----------------------------------------------------------------------------------------        
-        | <a href="https://rfhackers.com/">RF Village</a>           | 431.200 | Open Hotspot | CC1   | DMR   |   -    | TG 98638       |
-         -----------------------------------------------------------------------------------------
-        | Cryptocurrency       | 145.770 |              |   -   | FM    |   -    |                |
-        |                      | 446.150 | Simplex      |   -   | FM    |   -    |                |
-        |     Community        | GMRS 18 |              |   -   | FM    |   -    |                |
-         -----------------------------------------------------------------------------------------
-        | <strong>Meshtastic:</strong>                                                                             |
-        | <strong>lora</strong> -                                                                                  |
-        |        <strong>region</strong>: us - <strong>channel</strong>: 31 - <strong>preset</strong>: short turbo                                   |
-        | <strong>device</strong> -                                                                                |
-        |        rebroadcast core port only                                                       |
-        |                                                                                         |
-        |      DEFCONnect / OEu8wB3AItGBvza4YSHh+5a3LlW/dCJ+nWr7SNZMsaE=                          |
-        |      HackerComms / 6IzsaoVhx1ETWeWuu0dUWMLqItvYJLbRzwgTAKCfvtY=                         |
-        |      NodeChat / TiIdi8MJG+IRnIkS8iUZXRU+MHuGtuzEasOWXp4QndU=                            |
-        | <a href="https://meshtastic.org/e/#Ci4SIDhLvMAdwCLRgb82uGEh4fuWty5Vv3Qifp1q-0jWTLGhGgpERUZDT05uZWN0CjQSIOiM7GqFYcdRE1nlrrtHVFjC6iLb2CS20c8IEwCgn77WGgtIYWNrZXJDb21tcyUBAAAACjESIE4iHYvDCRviEZyJEvIlGV0VPjB7hrbsxGrDll6eEJ3VGghOb2RlQ2hhdCUCAAAAEhMIARAIOAFAA0gBUB5YH2gBwAYB">One-Click</a>                                                                               |
-         -----------------------------------------------------------------------------------------
+      <div class="panel">
+        <div class="panel-header"><span><a href="https://hamvillage.org/rf/info">Ham Radio Village Network</a></span></div>
+        <div class="panel-body">
+          <table class="freq-table">
+            <thead>
+              <tr><th>Channel</th><th>Freq</th><th>Type</th><th>CC/Tone</th><th>Mode</th><th>Offset</th><th>Talkgroup</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Channel">Ham Radio Village</td>
+                <td data-label="Freq">445.950</td>
+                <td data-label="Type">Open Hotspot</td>
+                <td data-label="CC/Tone">CC1</td>
+                <td data-label="Mode"><span class="badge badge--amber">DMR</span></td>
+                <td data-label="Offset">-</td>
+                <td data-label="Talkgroup">TG 9 / 6</td>
+              </tr>
+              <tr>
+                <td data-label="Channel">Ham Radio Village</td>
+                <td data-label="Freq">431.040</td>
+                <td data-label="Type">Open Hotspot</td>
+                <td data-label="CC/Tone">N293</td>
+                <td data-label="Mode"><span class="badge badge--blue">P25</span></td>
+                <td data-label="Offset">-</td>
+                <td data-label="Talkgroup">TG 478</td>
+              </tr>
+              <tr>
+                <td data-label="Channel">Ham Radio Village</td>
+                <td data-label="Freq">446.250</td>
+                <td data-label="Type">FM Repeater</td>
+                <td data-label="CC/Tone">136.5</td>
+                <td data-label="Mode"><span class="badge badge--green">FM</span></td>
+                <td data-label="Offset">-5 MHz</td>
+                <td data-label="Talkgroup">Primary</td>
+              </tr>
+              <tr>
+                <td data-label="Channel">Ham Radio Village</td>
+                <td data-label="Freq">446.300</td>
+                <td data-label="Type">FM Repeater</td>
+                <td data-label="CC/Tone">136.5</td>
+                <td data-label="Mode"><span class="badge badge--green">FM</span></td>
+                <td data-label="Offset">-5 MHz</td>
+                <td data-label="Talkgroup">Backup</td>
+              </tr>
+              <tr>
+                <td data-label="Channel">Ham Radio Village</td>
+                <td data-label="Freq">K0HRV-L</td>
+                <td data-label="Type">EchoLink</td>
+                <td data-label="CC/Tone">-</td>
+                <td data-label="Mode"><span class="badge badge--neutral">-</span></td>
+                <td data-label="Offset">-</td>
+                <td data-label="Talkgroup">-</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
 
-           The ConHam simplex frequency of 146.580 has been in use at DEFCON since at least DC16,
-           though probably much earlier than that. Standardizing on a single frequency made it much
-           easier to find other hams in a backchannel way, without depending on sketchy WiFi and
-           a crazy game of telephone.
+      <div class="panel">
+        <div class="panel-header"><span><a href="https://hamvillage.org/events/dc33/project-access-a-fox-hunt-in-the-shadows">Fox Hunt Contest</a></span></div>
+        <div class="panel-body">
+          <table class="freq-table">
+            <thead><tr><th>Channel</th><th>Freq</th><th>Type</th><th>Mode</th></tr></thead>
+            <tbody>
+              <tr><td data-label="Channel">Fox</td><td data-label="Freq">147.420</td><td data-label="Type">Foxes</td><td data-label="Mode"><span class="badge badge--green">FM</span></td></tr>
+              <tr><td data-label="Channel">Fox</td><td data-label="Freq">147.445</td><td data-label="Type">Foxes</td><td data-label="Mode"><span class="badge badge--green">FM</span></td></tr>
+              <tr><td data-label="Channel">Hunt</td><td data-label="Freq">147.470</td><td data-label="Type">Foxes</td><td data-label="Mode"><span class="badge badge--green">FM</span></td></tr>
+              <tr><td data-label="Channel">Hunt</td><td data-label="Freq">147.495</td><td data-label="Type">Foxes</td><td data-label="Mode"><span class="badge badge--green">FM</span></td></tr>
+              <tr><td data-label="Channel">Contest</td><td data-label="Freq">147.545</td><td data-label="Type">Foxes</td><td data-label="Mode"><span class="badge badge--green">FM</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
 
-           <strong>But I thought ham radio was dead?</strong> You thought wrong! There's enough people
-           using RF space at cons like DEFCON that the Ham Radio Village decided to start trying to
-           help coordinate into a central place - jumping from 1 standardized frequency to a whole
-           table, including FM repeaters, digital mode hotspots with repurposed commercial (DMR)
-           and home-grown open source (M17) modes, internet backbones, Meshtastic, cat memes, and
-           other shenanigans.
+      <div class="panel">
+        <div class="panel-header"><span><a href="https://rfhackers.com/">RF Village</a></span></div>
+        <div class="panel-body">
+          <table class="freq-table">
+            <thead><tr><th>Channel</th><th>Freq</th><th>Type</th><th>CC</th><th>Mode</th><th>Talkgroup</th></tr></thead>
+            <tbody>
+              <tr>
+                <td data-label="Channel">RF Village</td>
+                <td data-label="Freq">431.200</td>
+                <td data-label="Type">Open Hotspot</td>
+                <td data-label="CC">CC1</td>
+                <td data-label="Mode"><span class="badge badge--amber">DMR</span></td>
+                <td data-label="Talkgroup">TG 98638</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
 
-           Want to have your information listed here? Open an issue on the
-           <a href="https://codeberg.org/alatartheblue/conham.radio">ConHam.radio git repo</a>.
+      <div class="panel">
+        <div class="panel-header"><span>Cryptocurrency Community</span></div>
+        <div class="panel-body">
+          <table class="freq-table">
+            <thead><tr><th>Freq</th><th>Type</th><th>Mode</th></tr></thead>
+            <tbody>
+              <tr><td data-label="Freq">145.770</td><td data-label="Type">-</td><td data-label="Mode"><span class="badge badge--green">FM</span></td></tr>
+              <tr><td data-label="Freq">446.150</td><td data-label="Type">Simplex</td><td data-label="Mode"><span class="badge badge--green">FM</span></td></tr>
+              <tr><td data-label="Freq">GMRS 18</td><td data-label="Type">-</td><td data-label="Mode"><span class="badge badge--green">FM</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
 
-           <i>ConHam information maintained by the <a href="https://hamvillage.org">Ham Radio Village</a> and <a href="https://n1cck.us">Nick Booth N1CCK</a>
-           Wind up here but don't have a license? Odds are good that your local hacker con
-           is running an exam session - check HackerTracker or the schedule. No ham radio
-           presence at the con? Reach out - first we'll get you licensed, then we'll see if
-           we can take part next year!
-           </i>
+      <div class="panel">
+        <div class="panel-header"><span>Meshtastic</span></div>
+        <div class="panel-body">
+          <p style="margin:0 0 .5rem;"><strong>lora</strong> — region: us · channel: 31 · preset: short turbo</p>
+          <p style="margin:0 0 .75rem;"><strong>device</strong> — rebroadcast core port only</p>
+          <p style="margin:.2rem 0;">DEFCONnect / <span style="color:#8fbf9a;">OEu8wB3AItGBvza4YSHh+5a3LlW/dCJ+nWr7SNZMsaE=</span></p>
+          <p style="margin:.2rem 0;">HackerComms / <span style="color:#8fbf9a;">6IzsaoVhx1ETWeWuu0dUWMLqItvYJLbRzwgTAKCfvtY=</span></p>
+          <p style="margin:.2rem 0 .75rem;">NodeChat / <span style="color:#8fbf9a;">TiIdi8MJG+IRnIkS8iUZXRU+MHuGtuzEasOWXp4QndU=</span></p>
+          <p style="margin:0;"><a href="https://meshtastic.org/e/#Ci4SIDhLvMAdwCLRgb82uGEh4fuWty5Vv3Qifp1q-0jWTLGhGgpERUZDT05uZWN0CjQSIOiM7GqFYcdRE1nlrrtHVFjC6iLb2CS20c8IEwCgn77WGgtIYWNrZXJDb21tcyUBAAAACjESIE4iHYvDCRviEZyJEvIlGV0VPjB7hrbsxGrDll6eEJ3VGghOb2RlQ2hhdCUCAAAAEhMIARAIOAFAA0gBUB5YH2gBwAYB">One-Click Meshtastic Join</a></p>
+        </div>
+      </div>
 
-        ----------------------------------------------------------------------------------------
+      <hr class="morse-rule" />
 
-        <a href="https://conham.radio">~</a> > <span class="blink">_</span>
-      </output>
-      <script>
-        document.addEventListener("keypress", GoHome);
+      <p>
+        The ConHam simplex frequency of 146.580 has been in use at DEFCON since at least DC16,
+        though probably much earlier than that. Standardizing on a single frequency made it much
+        easier to find other hams in a backchannel way, without depending on sketchy WiFi and
+        a crazy game of telephone.
+      </p>
 
-        function GoHome() {
-          if (event.key === "Enter")
-          {
-            window.open("https://conham.radio", "_self");
-          }
+      <p>
+        <strong>But I thought ham radio was dead?</strong> You thought wrong! There's enough people
+        using RF space at cons like DEFCON that the Ham Radio Village decided to start trying to
+        help coordinate into a central place - jumping from 1 standardized frequency to a whole
+        table, including FM repeaters, digital mode hotspots with repurposed commercial (DMR)
+        and home-grown open source (M17) modes, internet backbones, Meshtastic, cat memes, and
+        other shenanigans.
+      </p>
+
+      <p>
+        Looking for last year's info? Check the <a href="https://conham.radio/dc33">DEFCON 33 archive</a>.
+      </p>
+
+      <p>
+        Want to have your information listed here? Open an issue on the
+        <a href="https://codeberg.org/alatartheblue/conham.radio">ConHam.radio git repo</a>.
+      </p>
+
+      <footer class="sig">
+        <em>ConHam information maintained by the <a href="https://hamvillage.org">Ham Radio Village</a> and <a href="https://n1cck.us">Nick Booth N1CCK</a>.
+        Wind up here but don't have a license? Odds are good that your local hacker con
+        is running an exam session - check HackerTracker or the schedule. No ham radio
+        presence at the con? Reach out - first we'll get you licensed, then we'll see if
+        we can take part next year!</em>
+      </footer>
+
+      <p class="prompt"><a href="https://conham.radio">~</a> &gt; <span class="blink">_</span></p>
+    </div>
+    <script>
+      document.addEventListener("keypress", GoHome);
+
+      function GoHome() {
+        if (event.key === "Enter")
+        {
+          window.open("https://conham.radio", "_self");
         }
-      </script>
-    </pre>
+      }
+    </script>
   </body>
 </html>
