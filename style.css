@@ -50,7 +50,7 @@ body::after {
 /* --- ASCII banner --- */
 .ascii-logo {
   margin: 0 0 1.5rem;
-  text-align: center;
+  text-align: left;
   color: var(--green);
   text-shadow: 0 0 8px rgba(51, 255, 102, 0.6);
   overflow-x: auto;
