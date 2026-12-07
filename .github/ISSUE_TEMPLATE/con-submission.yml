@@ -1,0 +1,108 @@
+name: Add or update a conference
+description: Get a con's frequencies listed on conham.radio. An agent drafts the page as a pull request for maintainer review.
+title: "[Con] "
+labels: ["con-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Everything in this issue is public, and the page is built from it. For a private
+        frequency you only want on record to avoid collisions, email n1cck@hamvillage.org
+        instead of opening an issue.
+
+        The ConHam simplex frequency (146.580 MHz) is listed on every page; you don't need
+        to include it.
+
+  - type: input
+    id: con-name
+    attributes:
+      label: Conference name
+      placeholder: JawnCon
+    validations:
+      required: true
+
+  - type: input
+    id: edition
+    attributes:
+      label: Edition
+      description: Year, number or version of this year's con, if it has one.
+      placeholder: 0x3
+
+  - type: input
+    id: con-url
+    attributes:
+      label: Conference website
+      placeholder: https://jawncon.org
+    validations:
+      required: true
+
+  - type: input
+    id: location
+    attributes:
+      label: Venue and location
+      placeholder: Arcadia University, Glenside, PA
+    validations:
+      required: true
+
+  - type: input
+    id: dates
+    attributes:
+      label: Dates
+      placeholder: October 16-18, 2026
+    validations:
+      required: true
+
+  - type: input
+    id: logo-text
+    attributes:
+      label: Logo text
+      description: Short name drawn as the page's ASCII-art logo. 12 characters or fewer. Leave blank to use the conference name.
+      placeholder: JAWNCON
+
+  - type: input
+    id: callsign
+    attributes:
+      label: Operating callsign
+      description: The station callsign running radio at the con, if there is one.
+      placeholder: K0HRV
+
+  - type: textarea
+    id: services
+    attributes:
+      label: Additional services
+      description: |
+        Con-wide services shown with the ConHam simplex frequency. One per line as
+        `Name: frequency (notes)`. Any mode is fine; these are examples.
+      placeholder: |
+        SSTV: 145.500 MHz (Robot36)
+        APRS: 144.390 MHz (RX only)
+        Meshtastic: HackerComms / AES256 / <key>
+
+  - type: textarea
+    id: channels
+    attributes:
+      label: Channels
+      description: |
+        One channel per line, fields separated by `|`. Use `-` for a field that doesn't apply.
+        Group channels under a heading with the first field (e.g. your org or "Fox Hunt").
+        Mode is free text: FM, DMR, P25, M17, D-STAR, YSF, Packet, or anything else.
+
+        `Group | Channel | Frequency (MHz) | Offset | Tone / Color code | Mode | Talkgroup / Node | Notes`
+      placeholder: |
+        Ham Radio Village | HRV Repeater | 446.275 | -5 MHz | 136.5 | FM | - | Primary
+        Ham Radio Village | HRV Hotspot | 445.950 | - | CC1 | DMR | TG 9 | -
+        Fox Hunt | Fox 1 | 146.420 | - | - | FM | - | -
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Context for the maintainers or anything else you want on the page.
+
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Publishing
+      options:
+        - label: Everything above may be published on conham.radio.
+          required: true
