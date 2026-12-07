@@ -26,7 +26,7 @@ body:
     attributes:
       label: Edition
       description: Year, number or version of this year's con, if it has one.
-      placeholder: 0x3
+      placeholder: "0x3"
 
   - type: input
     id: con-url
