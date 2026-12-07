@@ -13,7 +13,11 @@ name: deploy
 # `production` environment) and Tailscale SSH authorizes by tailnet identity, so there
 # is no key to leak. The routing host key is public and pinned from a repo variable.
 
+# A push to main is always a merged PR: the "Protect main" ruleset allows nothing else.
+# Manual runs default to upload-only, for staging a release without making it live.
 on:
+    push:
+        branches: [main]
     workflow_dispatch:
         inputs:
             activate:
@@ -33,6 +37,7 @@ env:
     DEPLOY_DIR: services/caddy/conham # relative to nick's $HOME on routing
     SITE: https://conham.radio
     KEEP_RELEASES: 5 # older releases kept for rollback, besides the live and newest
+    ACTIVATE: ${{ github.event_name == 'push' || inputs.activate }}
 
 jobs:
     deploy:
@@ -117,7 +122,7 @@ jobs:
             # The symlink is relative so it resolves the same on the host and inside the
             # Caddy container. `mv -T` over the old link is an atomic rename.
             - name: Activate the release
-              if: inputs.activate
+              if: env.ACTIVATE == 'true'
               run: |
                   # shellcheck disable=SC2029 # expands on the runner on purpose: the remote needs the values
                   previous="$(ssh routing "readlink ~/$DEPLOY_DIR/current || true")"
@@ -136,7 +141,7 @@ jobs:
             # edge answers. Then the edge's own checks for every other vhost.
             - name: Verify the live site
               id: verify
-              if: inputs.activate
+              if: env.ACTIVATE == 'true'
               run: |
                   fail=0
                   for file in "$RELEASE_DIR"/*.html; do
