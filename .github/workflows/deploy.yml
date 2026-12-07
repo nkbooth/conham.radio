@@ -1,0 +1,183 @@
+name: deploy
+
+# Ships the site to routing (the public Caddy edge) as an immutable release, then makes it
+# live by switching one symlink. Plan and context:
+# nkbooth/homelab docs/plans/conham-deploy-automation.md.
+#
+# routing layout, all owned by nick (no sudo, which on routing needs a password and a TTY):
+#   ~/services/caddy/conham/releases/<sha>/   one per deploy, last few kept
+#   ~/services/caddy/conham/current           relative symlink -> releases/<sha>
+# Caddy mounts ~/services/caddy/conham at /srv/conham and serves /srv/conham/current.
+#
+# No secrets. Tailscale access is OIDC federation (the credential trusts only this repo's
+# `production` environment) and Tailscale SSH authorizes by tailnet identity, so there
+# is no key to leak. The routing host key is public and pinned from a repo variable.
+
+on:
+    workflow_dispatch:
+        inputs:
+            activate:
+                description: 'Switch the live site to this release (off = upload only)'
+                type: boolean
+                default: false
+
+concurrency:
+    group: conham-deploy
+    cancel-in-progress: false # never kill a deploy between upload and symlink switch
+
+permissions:
+    contents: read
+
+env:
+    DEPLOY_HOST: routing # tailnet node name; resolved to an IP at deploy time
+    DEPLOY_DIR: services/caddy/conham # relative to nick's $HOME on routing
+    SITE: https://conham.radio
+    KEEP_RELEASES: 5 # older releases kept for rollback, besides the live and newest
+
+jobs:
+    deploy:
+        runs-on: ubuntu-latest
+        environment: production
+        permissions:
+            contents: read
+            id-token: write # Tailscale OIDC
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+            # git archive honours export-ignore in .gitattributes, so README.md and .github/
+            # never reach the server. Only committed files ship, never workspace leftovers.
+            - name: Build the release
+              run: |
+                  release="$RUNNER_TEMP/release"
+                  mkdir -p "$release"
+                  git archive HEAD | tar -x -C "$release"
+                  [ -f "$release/conham.radio.html" ] || {
+                      echo "::error::conham.radio.html is missing from the release"
+                      exit 1
+                  }
+                  ls -l "$release"
+                  echo "RELEASE_DIR=$release" >> "$GITHUB_ENV"
+
+            - name: Join the tailnet
+              uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4.4.0
+              with:
+                  oauth-client-id: ${{ vars.TS_OIDC_CLIENT_ID }}
+                  audience: ${{ vars.TS_OIDC_AUDIENCE }}
+                  tags: tag:ci-conham
+
+            # By IP from `tailscale ip`: runners join the tailnet without MagicDNS.
+            # HostKeyAlias keeps the pinned key meaningful when connecting by IP.
+            - name: Configure SSH over the tailnet
+              env:
+                  ROUTING_HOST_KEY: ${{ vars.ROUTING_HOST_KEY }}
+              run: |
+                  # tailscale/github-action reports success even when every `tailscale up`
+                  # retry failed, which would surface later as a confusing ssh error.
+                  state="$(tailscale status --json | jq -r '.BackendState // "Unknown"')"
+                  if [ "$state" != "Running" ]; then
+                      echo "::error::tailscaled is '$state', not Running. Check the OIDC"
+                      echo "::error::credential's subject and that it may assign tag:ci-conham."
+                      exit 1
+                  fi
+
+                  host_ip="$(tailscale ip -4 "$DEPLOY_HOST" 2>/dev/null || true)"
+                  if [ -z "$host_ip" ]; then
+                      echo "::error::$DEPLOY_HOST is not in this node's netmap: offline,"
+                      echo "::error::renamed, or not reachable by tag:ci-conham per the tailnet policy."
+                      tailscale status || true
+                      exit 1
+                  fi
+
+                  mkdir -p ~/.ssh && chmod 700 ~/.ssh
+                  printf '%s\n' "$ROUTING_HOST_KEY" > ~/.ssh/known_hosts
+                  cat > ~/.ssh/config <<EOF
+                  Host routing
+                      HostName $host_ip
+                      User nick
+                      HostKeyAlias $DEPLOY_HOST
+                  EOF
+                  chmod 600 ~/.ssh/config ~/.ssh/known_hosts
+
+            # routing has no rsync, so stream a tar. Unpacked into a temp name and renamed,
+            # so an interrupted upload never leaves a half-written releases/<sha>.
+            - name: Upload the release
+              run: |
+                  # shellcheck disable=SC2029 # expands on the runner on purpose: the remote needs the values
+                  tar -C "$RELEASE_DIR" -cf - . | ssh routing "
+                      set -eu
+                      cd ~/$DEPLOY_DIR/releases
+                      rm -rf '.incoming-$GITHUB_SHA' '$GITHUB_SHA'
+                      mkdir '.incoming-$GITHUB_SHA'
+                      tar -xf - -C '.incoming-$GITHUB_SHA'
+                      mv '.incoming-$GITHUB_SHA' '$GITHUB_SHA'
+                      # tar restored the commit's mtime on the folder; prune sorts by upload time.
+                      touch '$GITHUB_SHA'
+                  "
+
+            # The symlink is relative so it resolves the same on the host and inside the
+            # Caddy container. `mv -T` over the old link is an atomic rename.
+            - name: Activate the release
+              if: inputs.activate
+              run: |
+                  # shellcheck disable=SC2029 # expands on the runner on purpose: the remote needs the values
+                  previous="$(ssh routing "readlink ~/$DEPLOY_DIR/current || true")"
+                  echo "PREVIOUS_RELEASE=$previous" >> "$GITHUB_ENV"
+                  echo "Previous: ${previous:-none}. New: releases/$GITHUB_SHA"
+                  # shellcheck disable=SC2029
+                  ssh routing "
+                      set -eu
+                      cd ~/$DEPLOY_DIR
+                      ln -sfn 'releases/$GITHUB_SHA' current.new
+                      mv -T current.new current
+                  "
+
+            # Every page must come back byte-identical to the release, at its clean URL.
+            # This proves the new release is what the public edge serves, not just that the
+            # edge answers. Then the edge's own checks for every other vhost.
+            - name: Verify the live site
+              id: verify
+              if: inputs.activate
+              run: |
+                  fail=0
+                  for file in "$RELEASE_DIR"/*.html; do
+                      name="$(basename "$file" .html)"
+                      path="/$name"
+                      [ "$name" = conham.radio ] && path="/"
+                      served="$(curl -sf "$SITE$path" | sha256sum | cut -d' ' -f1)" || served=fetch-failed
+                      expected="$(sha256sum < "$file" | cut -d' ' -f1)"
+                      if [ "$served" = "$expected" ]; then
+                          echo "ok    $path"
+                      else
+                          echo "::error::$path does not serve $(basename "$file") from this release"
+                          fail=1
+                      fi
+                  done
+                  # A remote command's relative path starts in nick's home.
+                  ssh routing 'services/caddy/verify-edge.sh' || fail=1
+                  exit "$fail"
+
+            - name: Roll back
+              if: failure() && steps.verify.outcome == 'failure' && env.PREVIOUS_RELEASE != ''
+              run: |
+                  # shellcheck disable=SC2029 # expands on the runner on purpose: the remote needs the values
+                  ssh routing "
+                      set -eu
+                      cd ~/$DEPLOY_DIR
+                      ln -sfn '$PREVIOUS_RELEASE' current.new
+                      mv -T current.new current
+                  "
+                  echo "::error::Rolled back to $PREVIOUS_RELEASE"
+
+            # Never the live release or the one just uploaded, whatever their age.
+            - name: Prune old releases
+              if: success()
+              continue-on-error: true
+              run: |
+                  # shellcheck disable=SC2029 # expands on the runner on purpose: the remote needs the values
+                  ssh routing "
+                      set -eu
+                      cd ~/$DEPLOY_DIR/releases
+                      live=\"\$(basename \"\$(readlink ../current || true)\")\"
+                      ls -1t | grep -v -x -e \"\$live\" -e '$GITHUB_SHA' \
+                          | tail -n +$((KEEP_RELEASES + 1)) | xargs -r rm -rf --
+                  "
