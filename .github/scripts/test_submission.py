@@ -49,6 +49,31 @@ class FormFieldTest(unittest.TestCase):
         )
 
 
+class LogoOverrideTest(unittest.TestCase):
+    def test_reads_logo_line(self):
+        request = " - use the short name\nlogo: TEST\nthanks"
+        self.assertEqual(submission.logo_override(request), "TEST")
+
+    def test_case_and_spacing_ignored(self):
+        self.assertEqual(submission.logo_override("  Logo:   JAWN CON  "), "JAWN CON")
+
+    def test_first_logo_line_wins(self):
+        self.assertEqual(submission.logo_override("logo: ONE\nlogo: TWO"), "ONE")
+
+    def test_absent_is_empty(self):
+        self.assertEqual(submission.logo_override("use the logo text TEST"), "")
+
+
+class PrIssueTest(unittest.TestCase):
+    def test_submission_branch_gives_issue(self):
+        self.assertEqual(submission.issue_for_branch("submission/issue-14"), "14")
+
+    def test_other_branches_give_nothing(self):
+        for branch in ["main", "submission/issue-", "submission/issue-14x", "x/submission/issue-14"]:
+            with self.subTest(branch=branch):
+                self.assertEqual(submission.issue_for_branch(branch), "")
+
+
 class ValidatePageTest(unittest.TestCase):
     def problems(self, html: str, name: str = "newcon.html") -> list[str]:
         return submission.validate_page(name, html, INDEX)

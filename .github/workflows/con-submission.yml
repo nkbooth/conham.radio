@@ -9,7 +9,8 @@ name: con-submission
 # Merging stays with the maintainer. Agent guidance: .github/conham-agent/.
 #
 # Triggers: a new issue from the form (first draft), or the repo owner commenting
-# `@claude rebuild [what to change]` on it after the submitter adds information.
+# `@claude [what to change]` on the issue or its draft PR (rebuild). A `logo: <text>` line
+# in that comment replaces the form's logo text.
 on:
     issues:
         types: [opened]
@@ -18,18 +19,56 @@ on:
 
 permissions: {}
 
-concurrency:
-    group: con-submission-${{ github.event.issue.number }}
-    cancel-in-progress: true
-
 jobs:
-    draft:
+    # Finds the submission issue: the event's own, or for a comment on a draft PR, the
+    # issue its submission/issue-<N> branch was drafted from. Empty means nothing to do.
+    resolve:
         if: >-
-            contains(github.event.issue.labels.*.name, 'con-submission') &&
-            !github.event.issue.pull_request &&
-            (github.event_name == 'issues' ||
-             (github.event.comment.author_association == 'OWNER' &&
-              startsWith(github.event.comment.body, '@claude rebuild')))
+            (github.event_name == 'issues' &&
+             contains(github.event.issue.labels.*.name, 'con-submission')) ||
+            (github.event_name == 'issue_comment' &&
+             github.event.comment.author_association == 'OWNER' &&
+             startsWith(github.event.comment.body, '@claude') &&
+             (github.event.issue.pull_request ||
+              contains(github.event.issue.labels.*.name, 'con-submission')))
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        permissions:
+            contents: read
+            issues: read
+            pull-requests: read
+        outputs:
+            issue: ${{ steps.resolve.outputs.issue }}
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+
+            - name: Resolve the submission issue
+              id: resolve
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  NUMBER: ${{ github.event.issue.number }}
+                  IS_PR: ${{ github.event.issue.pull_request && 'true' || 'false' }}
+              run: |
+                  issue="$NUMBER"
+                  if [ "$IS_PR" = true ]; then
+                      branch="$(gh pr view "$NUMBER" --repo "$GITHUB_REPOSITORY" --json headRefName --jq .headRefName)"
+                      issue="$(python3 .github/scripts/submission.py issue-for-branch "$branch")"
+                      if [ -n "$issue" ] && ! gh issue view "$issue" --repo "$GITHUB_REPOSITORY" \
+                              --json labels --jq '.labels[].name' | grep -qx con-submission; then
+                          issue=""
+                      fi
+                  fi
+                  echo "Submission issue: ${issue:-none}"
+                  echo "issue=$issue" >> "$GITHUB_OUTPUT"
+
+    draft:
+        needs: resolve
+        if: needs.resolve.outputs.issue != ''
+        concurrency:
+            group: con-submission-draft-${{ needs.resolve.outputs.issue }}
+            cancel-in-progress: true
         runs-on: ubuntu-latest
         timeout-minutes: 15
         permissions:
@@ -37,7 +76,7 @@ jobs:
             issues: read
         env:
             GH_TOKEN: ${{ github.token }}
-            ISSUE: ${{ github.event.issue.number }}
+            ISSUE: ${{ needs.resolve.outputs.issue }}
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
@@ -61,7 +100,8 @@ jobs:
                              | {author: .user.login, author_association, body}]}
                   ' "$RUNNER_TEMP/issue.json" > .submission/issue.json
                   if [ "$GITHUB_EVENT_NAME" = issue_comment ]; then
-                      printf '%s\n' "${MAINTAINER_REQUEST#@claude rebuild}" > .submission/maintainer-request.txt
+                      request="${MAINTAINER_REQUEST#@claude}"
+                      printf '%s\n' "${request# rebuild}" > .submission/maintainer-request.txt
                   fi
 
             # Rendered here rather than by Claude, which draws ASCII art badly. The text is
@@ -71,7 +111,11 @@ jobs:
                   sudo apt-get install -y -qq figlet > /dev/null
                   jq -r .body .submission/issue.json > "$RUNNER_TEMP/body.md"
                   field() { python3 .github/scripts/submission.py field "$RUNNER_TEMP/body.md" "$1"; }
-                  text="$(field 'Logo text')"
+                  text=""
+                  if [ -f .submission/maintainer-request.txt ]; then
+                      text="$(python3 .github/scripts/submission.py logo-override .submission/maintainer-request.txt)"
+                  fi
+                  [ -n "$text" ] || text="$(field 'Logo text')"
                   [ -n "$text" ] || text="$(field 'Conference name')"
                   text="$(printf '%s' "$text" | tr -cd "A-Za-z0-9 .!&'-" | sed 's/^[- ]*//' | cut -c1-16)"
                   if [ -n "$text" ]; then
@@ -90,7 +134,7 @@ jobs:
                   # publish job's checks are what make that safe.
                   allowed_non_write_users: '*'
                   prompt: |
-                      Follow .github/conham-agent/INSTRUCTIONS.md for issue #${{ github.event.issue.number }}.
+                      Follow .github/conham-agent/INSTRUCTIONS.md for issue #${{ needs.resolve.outputs.issue }}.
                       This run is a ${{ github.event_name == 'issues' && 'first draft' || 'rebuild' }}.
                   claude_args: |
                       --permission-mode acceptEdits
@@ -118,16 +162,20 @@ jobs:
                   if-no-files-found: error
 
     publish:
-        needs: draft
+        needs: [resolve, draft]
+        concurrency:
+            group: con-submission-publish-${{ needs.resolve.outputs.issue }}
+            cancel-in-progress: false
         runs-on: ubuntu-latest
         timeout-minutes: 5
         permissions:
             contents: write
+            issues: read
             pull-requests: write
         env:
             GH_TOKEN: ${{ github.token }}
-            ISSUE: ${{ github.event.issue.number }}
-            BRANCH: submission/issue-${{ github.event.issue.number }}
+            ISSUE: ${{ needs.resolve.outputs.issue }}
+            BRANCH: submission/issue-${{ needs.resolve.outputs.issue }}
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -160,10 +208,10 @@ jobs:
                   # A rebuild replaces the previous draft rather than stacking on it.
                   git push --force origin "HEAD:refs/heads/$BRANCH"
 
+            # The event's issue may be the draft PR, so the title comes from the submission.
             - name: Open or update the pull request
-              env:
-                  ISSUE_TITLE: ${{ github.event.issue.title }}
               run: |
+                  ISSUE_TITLE="$(gh issue view "$ISSUE" --json title --jq .title)"
                   {
                       printf 'Closes #%s\n\n' "$ISSUE"
                       cat "$RUNNER_TEMP/draft/pr-body.md"
