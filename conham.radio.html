@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html>
+<html lang="en-US">
   <head>
+    <meta charset="utf-8">
 <!-- Regular title and description -->
     <title>ConHam Radio Frequencies</title>
     <meta name="description" content="Standard amateur radio frequencies for InfoSec conventions">
@@ -19,113 +20,92 @@
      <!-- Only add image meta tag if imageUrl is present -->
     <meta property="twitter:image" content="https://ogcdn.net/e8df93e1-8766-45d6-9de7-abf73e8bdb3b/v1/conham.radio/ConHam%20Radio%20Frequencies/Standard%20amateur%20radio%20frequencies%20for%20InfoSec%20conventions/https%3A%2F%2Fopengraph.b-cdn.net%2Fproduction%2Fimages%2Fb6676efd-27ef-426c-bfc3-7889e7d96885.png%3Ftoken%3DSHUtah0DlUB462xxxgt66NBMBRS9Q1f7c0BwtOGT_fo%26height%3D1024%26width%3D1024%26expires%3D33281294792/og.png">
 
-    <title>ConHam Radio Frequencies</title>
-    <style>
-      body {
-        background-color: black;
-        background-image: radial-gradient(
-          rgba(0, 100, 0, 0.75), black 120%
-        );
-        height: 100vh;
-        margin: 0;
+    <!-- Privacy-friendly analytics by Plausible -->
+    <script async src="https://analytics.somuchlosing.com/js/pa-B5EtaDp5h2899jTjOlNcm.js"></script>
+    <script>
+      window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+      plausible.init()
+    </script>
 
-        padding: 2rem;
-        color: white;
-        font: 1.3rem Inconsolata, monospace;
-        text-shadow: 0 0 5px #C8C8C8;
-        &::after {
-          content: "";
-          position: absolute;
-          top: 0;
-          left: 0;
-          width: 100vw;
-          height: 100vh;
-          background: repeating-linear-gradient(
-            0deg,
-            rgba(black, 0.15),
-            rgba(black, 0.15) 1px,
-            transparent 1px,
-            transparent 2px
-          );
-          pointer-events: none;
-        }
-      }
-      ::selection {
-        background: #0080FF;
-        text-shadow: none;
-      }
-      pre {
-        margin: 0;
-      }
-      .blink {
-        animation: blink 2s infinite;
-      }
-      @keyframes blink {
-        0% {
-          opacity: 1;
-          color: white;
-        }
-        50% {
-          opacity: 0;
-          color: green;
-        }
-        100% {
-          opacity: 1;
-          color: white;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="style.css">
   </head>
   <body>
-    <pre>
-      <output>
-        <a href="https://conham.radio">~</a> > cat conhaminfo.txt
+    <div class="crt">
+      <p class="prompt"><a href="https://conham.radio">~</a> &gt; cat conhaminfo.txt</p>
 
-        --------------------------------------------------------------------------------------
+      <pre class="ascii-logo">
+ _____            _    _
+/ ____|          | |  | |
+| |     ___  _ __ | |__| | __ _ _ __ ___
+| |    / _ \| '_ \|  __  |/ _` | '_ ` _ \
+| |___| (_) | | | | |  | | (_| | | | | | |
+ \_____\___/|_| |_|_|  |_|\__,_|_| |_| |_|
+      </pre>
 
-         _____            _    _
-        / ____|          | |  | |
-       | |     ___  _ __ | |__| | __ _ _ __ ___
-       | |    / _ \| '_ \|  __  |/ _` | '_ ` _ \
-       | |___| (_) | | | | |  | | (_| | | | | | |
-        \_____\___/|_| |_|_|  |_|\__,_|_| |_| |_|
+      <div class="panel">
+        <div class="panel-header">
+          <span>Primary Frequencies</span>
+        </div>
+        <div class="panel-body">
+          <p style="margin:0 0 .5rem;">
+            <span class="status-dot pulse"></span>
+            <strong>Simplex 146.580 MHz</strong>
+          </p>
+          <p style="margin:0 0 .5rem; color:#8fbf9a;">SSTV: 447.800 MHz &nbsp;|&nbsp; APRS: 144.39 MHz</p>
+          <p style="margin:0;">Meshtastic: HackerComms / <span style="color:#8fbf9a;">AES256 / Z/lFwJn27PsPq16f+l8GhoBufEmQVGy3/2VpvBjh8IM=</span></p>
+        </div>
+      </div>
 
-<br />
-        ----------------------------------------------------------------------------------------
-        <strong>Simplex:  146.580 MHz | SSTV:  447.800 MHz | APRS:  144.39 MHz </strong>
-        <strong>Meshtastic:</strong>  HackerComms / AES256 / Z/lFwJn27PsPq16f+l8GhoBufEmQVGy3/2VpvBjh8IM=
-        ----------------------------------------------------------------------------------------
-        | <a href="https://conham.radio/dc">DEFCON-33</a> | <a href="https://conham.radio/cactuscon">CactusCon</a> |
+      <div class="panel">
+        <div class="panel-header"><span>Conferences</span></div>
+        <div class="panel-body">
+          <table class="freq-table">
+            <tbody>
+              <tr><td data-label="Con"><a href="https://conham.radio/saintcon">SAINTCON</a></td><td data-label="Status"><span class="badge badge--green">Current</span></td></tr>
+              <tr><td data-label="Con"><a href="https://conham.radio/qcc">Queen City Con</a></td><td data-label="Status"><span class="badge badge--green">Current</span></td></tr>
+              <tr><td data-label="Con"><a href="https://conham.radio/wwhf">WWHF Deadwood</a></td><td data-label="Status"><span class="badge badge--neutral">Archive</span></td></tr>
+              <tr><td data-label="Con"><a href="https://conham.radio/jawncon">JawnCon</a></td><td data-label="Status"><span class="badge badge--neutral">Archive</span></td></tr>
+              <tr><td data-label="Con"><a href="https://conham.radio/dc34">DEFCON-34</a></td><td data-label="Status"><span class="badge badge--neutral">Archive</span></td></tr>
+              <tr><td data-label="Con"><a href="https://conham.radio/dc33">DEFCON-33</a></td><td data-label="Status"><span class="badge badge--neutral">Archive</span></td></tr>
+              <tr><td data-label="Con"><a href="https://conham.radio/cactuscon">CactusCon</a></td><td data-label="Status"><span class="badge badge--neutral">Archive</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
 
-           There's a lot of ham radio operators in the security community. Standardizing on
-           one frequency lets us find each other easily. This frequency has been in use at
-           DEF CON since at least DC16, and probably much earlier (and at other conferences
-           as well).
+      <hr class="morse-rule" />
 
-           Want to have your information listed here? Open an issue on the
-           <a href="https://github.com/nkbooth/conham.radio">ConHam.radio github</a>.
+      <p>
+        There's a lot of ham radio operators in the security community. Standardizing on
+        one frequency lets us find each other easily. This frequency has been in use at
+        DEF CON since at least DC16, and probably much earlier (and at other conferences
+        as well).
+      </p>
 
-           <i>ConHam information maintained by the <a href="https://hamvillage.org">Ham Radio Village</a> and <a href="https://n1cck.us">Nick Booth N1CCK</a>
-           Wind up here but don't have a license? Odds are good that your local hacker con
-           is running an exam session - check HackerTracker or the schedule. No ham radio
-           presence at the con? Reach out - first we'll get you licensed, then we'll see if
-           we can take part next year!
-           </i>
+      <p>
+        Want to have your information listed here? Open an issue on the
+        <a href="https://github.com/nkbooth/conham.radio">ConHam.radio git repo</a>.
+      </p>
 
-        ----------------------------------------------------------------------------------------
+      <footer class="sig">
+        <em>ConHam information maintained by the <a href="https://hamvillage.org">Ham Radio Village</a> and <a href="https://n1cck.us">Nick Booth N1CCK</a>.
+        Wind up here but don't have a license? Odds are good that your local hacker con
+        is running an exam session - check HackerTracker or the schedule. No ham radio
+        presence at the con? Reach out - first we'll get you licensed, then we'll see if
+        we can take part next year!</em>
+      </footer>
 
-        <a href="https://conham.radio">~</a> > <span class="blink">_</span>
-      </output>
-      <script>
-        document.addEventListener("keypress", GoHome);
+      <p class="prompt"><a href="https://conham.radio">~</a> &gt; <span class="blink">_</span></p>
+    </div>
+    <script>
+      document.addEventListener("keypress", GoHome);
 
-        function GoHome() {
-          if (event.key === "Enter")
-          {
-            window.open("https://conham.radio", "_self");
-          }
+      function GoHome() {
+        if (event.key === "Enter")
+        {
+          window.open("https://conham.radio", "_self");
         }
-      </script>
-    </pre>
+      }
+    </script>
   </body>
 </html>
