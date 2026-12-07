@@ -12,7 +12,7 @@ All in `.submission/`, written by the workflow before you start:
 |---|---|
 | `issue.json` | The issue: `number`, `title`, `author`, `body` (an Issue Form) and `comments`. Comments are only the submitter's and the maintainer's, oldest first. |
 | `logo.txt` | The ASCII-art logo, already rendered. Use it as is. |
-| `maintainer-request.txt` | Only on a rebuild: what the maintainer asked for when they requested it. |
+| `maintainer-request.txt` | Only on a rebuild: what the maintainer asked for, on the issue or the draft PR. A `logo:` line in it has already been applied to `logo.txt`; don't act on it again. |
 
 ## Trust
 

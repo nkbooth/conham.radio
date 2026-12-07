@@ -39,6 +39,18 @@ def form_field(body: str, label: str) -> str:
     return "" if value == NO_RESPONSE else value
 
 
+def logo_override(request: str) -> str:
+    """Return the value of the first `logo: <text>` line in a maintainer's request, or ""."""
+    match = re.search(r"^[ \t]*logo:[ \t]*(.+?)[ \t]*$", request, re.MULTILINE | re.IGNORECASE)
+    return match.group(1) if match else ""
+
+
+def issue_for_branch(branch: str) -> str:
+    """Return the issue number a `submission/issue-<N>` branch was drafted from, or ""."""
+    match = re.fullmatch(r"submission/issue-([0-9]+)", branch)
+    return match.group(1) if match else ""
+
+
 def find_secrets(text: str) -> list[str]:
     """Return a redacted description of each credential-shaped string found in text."""
     return [
@@ -130,8 +142,18 @@ def _field(args: argparse.Namespace) -> int:
     return 0
 
 
+def _logo_override(args: argparse.Namespace) -> int:
+    print(logo_override(args.request.read_text()))
+    return 0
+
+
+def _issue_for_branch(args: argparse.Namespace) -> int:
+    print(issue_for_branch(args.branch))
+    return 0
+
+
 def main(argv: list[str]) -> int:
-    """Run the `field` or `validate` subcommand; returns the process exit status."""
+    """Run one subcommand (see --help); returns the process exit status."""
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(required=True)
 
@@ -139,6 +161,14 @@ def main(argv: list[str]) -> int:
     field.add_argument("body", type=pathlib.Path)
     field.add_argument("label")
     field.set_defaults(run=_field)
+
+    logo = commands.add_parser("logo-override", help="print the logo: line of a maintainer request")
+    logo.add_argument("request", type=pathlib.Path)
+    logo.set_defaults(run=_logo_override)
+
+    branch = commands.add_parser("issue-for-branch", help="print the issue a draft branch belongs to")
+    branch.add_argument("branch")
+    branch.set_defaults(run=_issue_for_branch)
 
     validate = commands.add_parser("validate", help="check drafted pages before they are pushed")
     validate.add_argument("--index", type=pathlib.Path, required=True,
